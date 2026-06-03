@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Николай Бибко — Разработчик</title>
+  <style>
+
+/* ═══════════════════════════ PORTFOLIO — NIKOLAY BIBKO ═══════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap');
+
+:root {
+  --bg:        #080810;
+  --bg2:       #0f0f1a;
+  --bg3:       #161623;
+  --card:      #111120;
+  --border:    rgba(255,255,255,.07);
+  --bhi:       rgba(255,255,255,.14);
+  --accent:    #7EE8A2;
+  --accent2:   #9B8BFF;
+  --warm:      #FFD166;
+  --text:      #dde0f0;
+  --muted:     #6b7088;
+  --faint:     #2e3048;
+  --white:     #ffffff;
+  --font-h:    'Syne', 'Arial Black', sans-serif;
+  --font-b:    'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-m:    'Courier New', monospace;
+  --r:         10px;
+  --rl:        18px;
+  --rxl:       28px;
+  --sh:        0 8px 48px rgba(0,0,0,.55);
+  --tr:        .3s cubic-bezier(.4,0,.2,1);
+  --hh:        68px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);font-size:1rem;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block;height:auto}
+button{font-family:inherit;border:none;cursor:pointer;background:none}
+
+.container{max-width:1140px;margin:0 auto;padding:0 1.5rem}
+.section{padding:5.5rem 0}
+
+.label{display:block;font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:.6rem}
+.label.c{text-align:center}
+
+.sec-title{font-family:var(--font-h);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:var(--white);text-align:center;margin-bottom:2.8rem;letter-spacing:-.03em}
+.sec-title.left{text-align:left;margin-bottom:1rem}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.6rem;border-radius:var(--r);font-family:var(--font-b);font-weight:600;font-size:.88rem;transition:var(--tr);border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-p{background:var(--accent);color:#080810;border-color:var(--accent)}
+.btn-p:hover{background:transparent;color:var(--accent);transform:translateY(-2px);box-shadow:0 0 22px rgba(126,232,162,.2)}
+.btn-o{background:transparent;color:var(--text);border-color:var(--bhi)}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn-g{background:rgba(255,255,255,.05);color:var(--text);border-color:transparent}
+.btn-g:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-w{background:rgba(255,255,255,.1);color:var(--white);border-color:rgba(255,255,255,.2)}
+.btn-w:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.btn-sm{padding:.45rem 1rem;font-size:.8rem}
+.btn-lg{padding:.95rem 2.4rem;font-size:1rem}
+.btn-full{width:100%;justify-content:center}
+
+/* ── HEADER ── */
+.header{position:fixed;top:0;left:0;width:100%;height:var(--hh);background:rgba(8,8,16,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center}
+.nav{display:flex;justify-content:space-between;align-items:center;height:100%}
+.logo{font-family:var(--font-h);font-size:1.2rem;font-weight:900;color:var(--white);letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav-list{display:flex;gap:1.75rem;align-items:center}
+.nav-link{font-size:.85rem;font-weight:500;color:var(--muted);transition:var(--tr);position:relative}
+.nav-link:hover,.nav-link.active{color:var(--white)}
+.nav-cta{padding:.4rem .95rem;border:1.5px solid var(--bhi);border-radius:var(--r);color:var(--text)}
+.nav-cta:hover{border-color:var(--accent);color:var(--accent);background:rgba(126,232,162,.05)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;padding:4px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:var(--tr)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--hh);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:58px 58px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.11}
+.blob1{width:560px;height:560px;top:-80px;right:-80px;background:radial-gradient(circle,var(--accent2),transparent)}
+.blob2{width:380px;height:380px;bottom:-40px;left:-60px;background:radial-gradient(circle,var(--accent),transparent)}
+
+.hero-wrap{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;padding:3.5rem 0 4.5rem;position:relative;z-index:1}
+.hero-content{max-width:540px}
+
+.status-badge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(126,232,162,.07);border:1px solid rgba(126,232,162,.22);border-radius:50px;padding:.38rem .95rem;font-size:.75rem;color:var(--accent);font-family:var(--font-m);margin-bottom:1.4rem}
+.pulse{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(126,232,162,.5)}50%{box-shadow:0 0 0 7px rgba(126,232,162,0)}}
+
+.hero-name{font-family:var(--font-h);line-height:1;letter-spacing:-.05em;margin-bottom:.7rem}
+.hero-name span{display:block;font-size:clamp(2.8rem,7vw,5.2rem);font-weight:900;color:var(--white)}
+.hero-name span.ac{color:var(--accent)}
+.hero-role{font-family:var(--font-m);font-size:.82rem;color:var(--muted);letter-spacing:.05em;margin-bottom:1.1rem}
+.hero-desc{color:var(--muted);font-size:.93rem;line-height:1.8;margin-bottom:1.6rem}
+
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.8rem}
+.tag{padding:.3rem .85rem;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:50px;font-size:.77rem;color:var(--muted);transition:var(--tr)}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2.2rem}
+
+.stats{display:flex;align-items:center;gap:1.4rem}
+.stat-num{display:block;font-family:var(--font-h);font-size:1.7rem;font-weight:900;color:var(--white);line-height:1}
+.stat-lbl{font-size:.7rem;color:var(--muted);font-family:var(--font-m)}
+.stat-div{width:1px;height:32px;background:var(--bhi)}
+
+.hero-photo-wrap{position:relative;width:300px;flex-shrink:0}
+.photo-deco{position:absolute;inset:-12px;border:1px solid rgba(126,232,162,.18);border-radius:var(--rxl)}
+.hero-photo{width:100%;border-radius:var(--rl);position:relative;z-index:1;box-shadow:var(--sh);transition:transform .5s ease;object-fit:cover;height:360px}
+.hero-photo-wrap:hover .hero-photo{transform:scale(1.02)}
+.photo-badge{position:absolute;bottom:-14px;right:-14px;z-index:2;display:flex;align-items:center;gap:.4rem;background:var(--accent);color:#080810;padding:.45rem .95rem;border-radius:50px;font-weight:700;font-size:.78rem;box-shadow:0 4px 20px rgba(126,232,162,.3)}
+
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--faint);font-family:var(--font-m);font-size:.65rem;letter-spacing:.1em}
+.scroll-line{width:1px;height:36px;background:linear-gradient(var(--accent),transparent);animation:sl 2s ease infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── ABOUT ── */
+.about{background:var(--bg2)}
+.about-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4.5rem;align-items:center}
+.img-frame{border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--border)}
+.img-frame img{width:100%;height:340px;object-fit:cover;transition:transform .5s ease}
+.img-frame:hover img{transform:scale(1.04)}
+.img-note{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.78rem;color:var(--muted);font-family:var(--font-m)}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:.95rem}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1.6rem 0}
+.skill-item{display:flex;align-items:center;gap:.55rem;padding:.7rem .95rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r);font-size:.83rem;font-weight:500;transition:var(--tr)}
+.skill-item:hover{border-color:var(--accent);color:var(--accent)}
+.skill-item .ico{font-size:1rem;color:var(--accent)}
+.about-btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+
+/* ── EDUCATION ── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:880px;margin:0 auto}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:1.8rem;transition:var(--tr);position:relative;overflow:hidden}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.edu-card:hover{border-color:var(--bhi);transform:translateY(-4px)}
+.edu-year{font-family:var(--font-m);font-size:.7rem;color:var(--accent);letter-spacing:.05em;margin-bottom:.85rem}
+.edu-ico{width:42px;height:42px;background:rgba(126,232,162,.1);border-radius:var(--r);display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;font-size:1.3rem}
+.edu-card h3{font-size:1rem;color:var(--white);margin-bottom:.35rem}
+.edu-deg{font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.65rem}
+.edu-card p{font-size:.84rem;color:var(--muted);line-height:1.7}
+
+/* ── SKILLS ── */
+.skills{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:1.8rem;transition:var(--tr)}
+.skill-cat:hover{border-color:var(--bhi)}
+.cat-title{display:flex;align-items:center;gap:.55rem;font-family:var(--font-h);font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+.cat-title .ico{color:var(--accent)}
+.bar-item{margin-bottom:1rem}
+.bar-item:last-child{margin-bottom:0}
+.bar-info{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.35rem}
+.bar-info span:first-child{color:var(--text);font-weight:500}
+.bar-info span:last-child{color:var(--accent);font-family:var(--font-m)}
+.track{height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.8rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:var(--tr);display:flex;flex-direction:column}
+.proj-card:hover{border-color:var(--bhi);transform:translateY(-6px);box-shadow:var(--sh)}
+.proj-img{position:relative;height:195px;overflow:hidden}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.proj-card:hover .proj-img img{transform:scale(1.06)}
+.proj-tags{position:absolute;top:.85rem;left:.85rem;display:flex;gap:.35rem;flex-wrap:wrap}
+.tag-w{padding:.25rem .7rem;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:50px;font-size:.72rem;color:var(--white)}
+.proj-body{padding:1.4rem;flex:1;display:flex;flex-direction:column}
+.proj-body h3{color:var(--white);font-size:.97rem;font-weight:700;margin-bottom:.45rem}
+.proj-body p{color:var(--muted);font-size:.84rem;line-height:1.7;flex:1;margin-bottom:1.1rem}
+.proj-links{display:flex;gap:.55rem}
+
+/* ── EXPERIENCE ── */
+.exp{background:var(--bg2)}
+.timeline{max-width:680px;margin:0 auto;position:relative;padding-left:2.8rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(var(--accent),transparent)}
+.tl-item{position:relative;margin-bottom:2.2rem;display:flex;align-items:flex-start;gap:1.3rem}
+.tl-year{font-family:var(--font-m);font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.04em;padding:.28rem .75rem;background:rgba(126,232,162,.09);border:1px solid rgba(126,232,162,.2);border-radius:50px;white-space:nowrap;flex-shrink:0;margin-top:.15rem}
+.tl-dot{position:absolute;left:-3.2rem;top:.6rem;width:9px;height:9px;background:var(--accent);border-radius:50%;border:2px solid var(--bg2)}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.4rem;flex:1;transition:var(--tr)}
+.tl-card:hover{border-color:var(--bhi)}
+.tl-card h3{font-size:.93rem;color:var(--white);margin-bottom:.35rem}
+.tl-card p{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:.4rem}
+.tl-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--accent);font-weight:600;transition:var(--tr)}
+.tl-link:hover{gap:.55rem}
+
+/* ── AWARDS ── */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
+.award-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:var(--tr)}
+.award-card:hover{border-color:var(--bhi);transform:translateY(-5px)}
+.award-img{height:190px;overflow:hidden}
+.award-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.award-card:hover .award-img img{transform:scale(1.05)}
+.award-body{padding:1.1rem 1.35rem}
+.award-ico{font-size:1.2rem;margin-bottom:.4rem;display:block}
+.award-body h3{font-size:.92rem;color:var(--white);margin-bottom:.35rem;font-weight:600}
+.award-body p{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+/* ── TESTIMONIAL ── */
+.testi{background:var(--bg2)}
+.testi-card{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:var(--rxl);padding:2.8rem;position:relative;transition:var(--tr)}
+.testi-card:hover{border-color:var(--bhi)}
+.quote-big{font-size:5rem;line-height:1;font-family:serif;color:var(--accent);opacity:.13;position:absolute;top:.8rem;left:1.8rem}
+.testi-card > p{font-size:1rem;font-style:italic;color:var(--text);line-height:1.85;margin-bottom:1.8rem}
+.testi-author{display:flex;align-items:center;gap:.9rem}
+.testi-av{width:46px;height:46px;background:rgba(126,232,162,.09);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.testi-author strong{display:block;color:var(--white);font-size:.87rem}
+.testi-author span{font-size:.76rem;color:var(--muted);font-family:var(--font-m)}
+
+/* ── CTA ── */
+.cta-card{background:linear-gradient(135deg,#181828,#0f0f1a);border:1px solid var(--border);border-radius:var(--rxl);padding:3.8rem;text-align:center;position:relative;overflow:hidden}
+.cta-inner{position:relative;z-index:1}
+.cta-card h2{font-family:var(--font-h);font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;color:var(--white);margin-bottom:.9rem;letter-spacing:-.03em}
+.cta-card p{color:var(--muted);max-width:480px;margin:0 auto 1.8rem;line-height:1.8}
+.cta-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.cta-circle{position:absolute;border-radius:50%;border:1px solid rgba(126,232,162,.09);pointer-events:none}
+.cta-c1{width:280px;height:280px;top:-90px;right:-70px}
+.cta-c2{width:190px;height:190px;bottom:-55px;left:-35px}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:3.8rem;align-items:start}
+.contact-info h3{font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:.65rem}
+.contact-info > p{color:var(--muted);margin-bottom:1.8rem;line-height:1.8}
+.clinks{display:flex;flex-direction:column;gap:.7rem}
+.clink{display:flex;align-items:center;gap:.95rem;padding:.95rem 1.15rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:var(--tr)}
+.clink:hover{border-color:var(--accent);transform:translateX(4px)}
+.clink-ico{width:38px;height:38px;background:rgba(126,232,162,.09);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--accent);flex-shrink:0}
+.clink > div:nth-child(2){flex:1}
+.clink strong{display:block;color:var(--white);font-size:.85rem}
+.clink span{font-size:.78rem;color:var(--muted);font-family:var(--font-m)}
+.clink-arr{color:var(--faint);font-size:1.1rem;transition:var(--tr)}
+.clink:hover .clink-arr{color:var(--accent)}
+
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:1.8rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fgroup{margin-bottom:1.1rem}
+.fgroup label{display:block;font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.45rem;font-family:var(--font-m)}
+.fgroup input,.fgroup textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.8rem .95rem;color:var(--text);font-family:var(--font-b);font-size:.88rem;transition:var(--tr);resize:vertical}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--faint)}
+.fgroup input:focus,.fgroup textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(126,232,162,.07)}
+
+/* ── FOOTER ── */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.8rem 0 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.8rem;padding-bottom:2.8rem;border-bottom:1px solid var(--border)}
+.footer-brand .logo{font-size:1.05rem;margin-bottom:.4rem;display:inline-block}
+.footer-brand p{font-size:.76rem;color:var(--muted);font-family:var(--font-m)}
+.footer-nav{display:flex;flex-wrap:wrap;gap:1.1rem}
+.footer-nav a{font-size:.82rem;color:var(--muted);transition:var(--tr)}
+.footer-nav a:hover{color:var(--white)}
+.socials{display:flex;gap:.65rem}
+.socials a{width:36px;height:36px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);transition:var(--tr)}
+.socials a:hover{border-color:var(--accent);color:var(--accent)}
+.footer-btm{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;font-size:.76rem;color:var(--faint);font-family:var(--font-m)}
+.top-btn{width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);transition:var(--tr)}
+.top-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:920px){
+  .hero-wrap{grid-template-columns:1fr}
+  .hero-photo-wrap{display:none}
+  .about-wrap{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-list{display:none}
+  .nav-toggle{display:flex}
+  .nav-list.open{display:flex;flex-direction:column;position:fixed;top:var(--hh);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1.4rem;gap:.9rem;z-index:99}
+  .stats{flex-wrap:wrap;gap:.9rem}
+  .form-row{grid-template-columns:1fr}
+  .cta-card{padding:2rem 1.4rem}
+  .footer-inner{flex-direction:column}
+}
+@media(max-width:480px){
+  .section{padding:3.8rem 0}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{width:100%;justify-content:center}
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ░░ HEADER ░░ -->
+<header class="header">
+  <nav class="nav container">
+    <a href="#home" class="logo">NB<span>.</span></a>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="#about"      class="nav-link">Обо мне</a></li>
+      <li><a href="#skills"     class="nav-link">Навыки</a></li>
+      <li><a href="#projects"   class="nav-link">Проекты</a></li>
+      <li><a href="#experience" class="nav-link">Опыт</a></li>
+      <li><a href="#awards"     class="nav-link">Достижения</a></li>
+      <li><a href="#contact"    class="nav-link nav-cta">Написать</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ░░ HERO ░░ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+  </div>
+  <div class="container hero-wrap">
+    <div class="hero-content">
+      <div class="status-badge"><span class="pulse"></span>Доступен для проектов</div>
+      <div class="hero-name">
+        <span>Николай</span>
+        <span class="ac">Бибко</span>
+      </div>
+      <p class="hero-role">Студент · Программист · Веб-разработчик</p>
+      <p class="hero-desc">Студент 3 курса Амурского педагогического колледжа. Строю сайты, пишу код и верю, что хороший сон — основа продуктивности.</p>
+      <div class="tags">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Git</span>
+        <span class="tag">Factorio 🏭</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact"  class="btn btn-p">✉ Написать мне</a>
+        <a href="#projects" class="btn btn-o">⊞ Мои проекты</a>
+        <a href="#awards"   class="btn btn-g">🏅 Достижения</a>
+      </div>
+      <div class="stats">
+        <div><span class="stat-num">3+</span><span class="stat-lbl">Проекта</span></div>
+        <div class="stat-div"></div>
+        <div><span class="stat-num">2+</span><span class="stat-lbl">Года опыта</span></div>
+        <div class="stat-div"></div>
+        <div><span class="stat-num">5</span><span class="stat-lbl">Сертификатов</span></div>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-deco"></div>
+      <img class="hero-photo"
+           src="https://sun9-68.userapi.com/s/v1/ig2/-V_CrI6x0wRZgt5Tnv24zHYgg-jd2jcaChkqETxei4LuXfQDzOueHLTE5FPXEATR959fvN-f9Wc67ky48dWIJiAn.jpg?quality=95&as=32x25,48x37,72x55,108x83,160x123,240x185,360x277,469x361&from=bu&u=eIYHCNoKISQUkhZy2FbxpsET-1BuS88O0LVQXt10C_E&cs=469x361"
+           alt="Николай Бибко">
+      <div class="photo-badge">⌨ Dev</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Вниз</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ░░ ABOUT ░░ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div>
+        <div class="img-frame reveal">
+          <img src="https://psv4.userapi.com/s/v1/d/C9OVwdRshAH5l9YCpH5OpMffKcOhYxMek75t3RHyhnoSAKhkxSQ86Izpct4g1lWcxNxKD7F1vPxIYgIpILw0vJo9LnCciYw4P8CqHx6e3aqzeDtf/detskoe_tigr.jpg" alt="Обо мне">
+        </div>
+        <p class="img-note">📍 Амурская область, Россия</p>
+      </div>
+      <div class="about-text">
+        <span class="label">— Давайте познакомимся</span>
+        <h2 class="sec-title left">Обо мне</h2>
+        <p>Меня зовут Николай, я студент третьего курса Амурского педагогического колледжа. Программирование — это мой способ мыслить логически, решать сложные задачи и видеть конкретный результат работы.</p>
+        <p>Люблю веб-разработку, увлекаюсь Factorio — игрой, где строишь заводы с друзьями и прокачиваешь навыки командной работы. И да, здоровый сон — моё главное хобби 😄</p>
+        <div class="skill-grid">
+          <div class="skill-item reveal"><span class="ico">{ }</span> Веб-разработка</div>
+          <div class="skill-item reveal"><span class="ico">🐍</span> Python</div>
+          <div class="skill-item reveal"><span class="ico">⎇</span> Git &amp; GitHub</div>
+          <div class="skill-item reveal"><span class="ico">🎨</span> UI / Figma</div>
+        </div>
+        <div class="about-btns">
+          <a href="#contact"   class="btn btn-p">Связаться со мной</a>
+          <a href="#education" class="btn btn-o">Моё образование</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ EDUCATION ░░ -->
+<section class="section" id="education">
+  <div class="container">
+    <span class="label c">— Мой путь</span>
+    <h2 class="sec-title">Образование</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <p class="edu-year">2022 — н.в.</p>
+        <div class="edu-ico">🎓</div>
+        <h3>Амурский педагогический колледж</h3>
+        <p class="edu-deg">Студент 3 курса · IT-специальность</p>
+        <p>Изучаю программирование, веб-разработку и современные IT-технологии. Активно участвую в олимпиадах и конкурсах.</p>
+      </div>
+      <div class="edu-card reveal">
+        <p class="edu-year">2023 — 2024</p>
+        <div class="edu-ico">📜</div>
+        <h3>Курсы программирования</h3>
+        <p class="edu-deg">Python и веб-разработка</p>
+        <p>Прошёл специализированные курсы по Python, HTML, CSS и основам JavaScript. Разработал несколько учебных проектов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ SKILLS ░░ -->
+<section class="skills section" id="skills">
+  <div class="container">
+    <span class="label c">— Что я умею</span>
+    <h2 class="sec-title">Технические навыки</h2>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <h3 class="cat-title"><span class="ico">🌐</span> Веб-разработка</h3>
+        <div class="bar-item"><div class="bar-info"><span>HTML5</span><span>90%</span></div><div class="track"><div class="fill" data-w="90%"></div></div></div>
+        <div class="bar-item"><div class="bar-info"><span>CSS3</span><span>85%</span></div><div class="track"><div class="fill" data-w="85%"></div></div></div>
+        <div class="bar-item"><div class="bar-info"><span>JavaScript</span><span>60%</span></div><div class="track"><div class="fill" data-w="60%"></div></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h3 class="cat-title"><span class="ico">&gt;_</span> Языки программирования</h3>
+        <div class="bar-item"><div class="bar-info"><span>Python</span><span>80%</span></div><div class="track"><div class="fill" data-w="80%"></div></div></div>
+        <div class="bar-item"><div class="bar-info"><span>C++</span><span>50%</span></div><div class="track"><div class="fill" data-w="50%"></div></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h3 class="cat-title"><span class="ico">🔧</span> Инструменты</h3>
+        <div class="bar-item"><div class="bar-info"><span>VS Code</span><span>95%</span></div><div class="track"><div class="fill" data-w="95%"></div></div></div>
+        <div class="bar-item"><div class="bar-info"><span>Git</span><span>75%</span></div><div class="track"><div class="fill" data-w="75%"></div></div></div>
+        <div class="bar-item"><div class="bar-info"><span>Figma</span><span>65%</span></div><div class="track"><div class="fill" data-w="65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ PROJECTS ░░ -->
+<section class="section" id="projects">
+  <div class="container">
+    <span class="label c">— Мои работы</span>
+    <h2 class="sec-title">Проекты</h2>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Веб-сайт для школы">
+          <div class="proj-tags"><span class="tag-w">HTML/CSS</span><span class="tag-w">JavaScript</span></div>
+        </div>
+        <div class="proj-body">
+          <h3>Веб-сайт для школы</h3>
+          <p>Современный адаптивный сайт для образовательного учреждения с системой новостей и расписанием</p>
+          <div class="proj-links">
+            <a href="#" class="btn btn-sm btn-o">↗ Смотреть</a>
+            <a href="#" class="btn btn-sm btn-g">⎇ Код</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80" alt="Обучающий сайт">
+          <div class="proj-tags"><span class="tag-w">HTML/CSS</span><span class="tag-w">Python</span></div>
+        </div>
+        <div class="proj-body">
+          <h3>Обучающий сайт о компьютерах</h3>
+          <p>Интерактивный образовательный ресурс, объясняющий устройство и принципы работы компьютера</p>
+          <div class="proj-links">
+            <a href="пк.html" class="btn btn-sm btn-o">↗ Смотреть</a>
+            <a href="#"       class="btn btn-sm btn-g">⎇ Код</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-img">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="Портфолио">
+          <div class="proj-tags"><span class="tag-w">HTML/CSS</span><span class="tag-w">JavaScript</span></div>
+        </div>
+        <div class="proj-body">
+          <h3>Личное портфолио</h3>
+          <p>Современный адаптивный сайт-портфолио с анимациями и интерактивными элементами</p>
+          <div class="proj-links">
+            <a href="#" class="btn btn-sm btn-o">↗ Смотреть</a>
+            <a href="#" class="btn btn-sm btn-g">⎇ Код</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ EXPERIENCE ░░ -->
+<section class="exp section" id="experience">
+  <div class="container">
+    <span class="label c">— Хронология</span>
+    <h2 class="sec-title">Опыт</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="tl-year">2022</span>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h3>Разработка сайта для школы</h3>
+          <p>Участвовал в создании сайта для школы, применяя знания HTML и CSS</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year">2024</span>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h3>Олимпиада по HTML</h3>
+          <p>Участвовал в олимпиаде по HTML, демонстрируя навыки веб-разработки</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year">2024</span>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <h3>Обучающий сайт о компьютерах</h3>
+          <p>Создал обучающий сайт, объясняющий устройство и принципы работы компьютера</p>
+          <a href="пк.html" class="tl-link">Посмотреть проект →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ AWARDS ░░ -->
+<section class="section" id="awards">
+  <div class="container">
+    <span class="label c">— Мои успехи</span>
+    <h2 class="sec-title">Грамоты и награды</h2>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-img">
+          <img src="https://sun9-44.userapi.com/s/v1/if2/A083NIB-Zl4j3-yEJ3Flz_vceBIUhZox03mAv57D-Dg5KxuGrA6eV2Fa_WZk12wWFUOkxd7PReVxVi3PtRttB8bt.jpg?quality=95&as=32x23,48x34,72x51,108x77,160x114,240x171,360x257,480x343,540x386,640x457&from=bu&u=_RMBNxHcYNTWNIUyqKCFpm9rXPILIUuAzd1jcqgnT_4&cs=640x457" alt="Сертификат Python">
+        </div>
+        <div class="award-body">
+          <span class="award-ico">🏆</span>
+          <h3>Сертификат по Python</h3>
+          <p>Успешное прохождение курсов по языку программирования Python</p>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-img">
+          <img src="https://sun9-57.userapi.com/s/v1/if2/V5VjeRc1y0dLB7Llio9Jnms5bY-DXwQk2_dBZe5U4OerBw5FaTSt5widcq1VkgH3-X5bOYdb7ao7tLVv-T8Omfam.jpg?quality=95&as=32x23,48x34,72x51,108x76,160x113,240x170,360x255,480x339,540x382,640x453&from=bu&u=OvXVLMnpI4QDSwASSUG7U5J2fkZPVpnoC1-vQ9x4Cp0&cs=640x453" alt="Сетевые технологии">
+        </div>
+        <div class="award-body">
+          <span class="award-ico">🌐</span>
+          <h3>Основы сетевых технологий</h3>
+          <p>Подтверждает участие в олимпиаде по сетевым технологиям</p>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-img">
+          <img src="https://sun9-21.userapi.com/s/v1/ig2/sJW4jPLYbCbktaoYaQaBxxd_3xD15t3CKyP5QIEYygt-TFeUv-bdF9mdmx761nRd2bWRd5KW5q0IySeRQfLuzJq3.jpg?quality=95&as=32x23,48x34,72x51,108x76,160x113,240x170,360x255,480x340,540x382&from=bu&u=MvvEa8iWzxaq3LkARhgGd7K7CVSJzIirtscWzp5MoR0&cs=540x382" alt="Диктант">
+        </div>
+        <div class="award-body">
+          <span class="award-ico">🚩</span>
+          <h3>Военно-патриотический диктант</h3>
+          <p>Подтверждает участие в военно-патриотической олимпиаде</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ TESTIMONIAL ░░ -->
+<section class="testi section" id="testimonials">
+  <div class="container">
+    <span class="label c">— Отзывы</span>
+    <h2 class="sec-title">Что говорят обо мне</h2>
+    <div class="testi-card reveal">
+      <div class="quote-big">"</div>
+      <p>Николай показал себя как ответственный и талантливый студент. Его проекты всегда отличаются качеством выполнения и творческим подходом.</p>
+      <div class="testi-author">
+        <div class="testi-av">👤</div>
+        <div>
+          <strong>Егор Тё</strong>
+          <span>команда tfott</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CTA ░░ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-card reveal">
+      <div class="cta-inner">
+        <h2>Есть идея для проекта?</h2>
+        <p>Ищете ответственного разработчика? Напишите — обсудим возможности сотрудничества.</p>
+        <div class="cta-btns">
+          <a href="#contact"                   class="btn btn-p btn-lg">✉ Начать диалог</a>
+          <a href="https://t.me/weowtag" target="_blank" class="btn btn-w">✈ Telegram</a>
+        </div>
+      </div>
+      <div class="cta-circle cta-c1"></div>
+      <div class="cta-circle cta-c2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CONTACT ░░ -->
+<section class="section" id="contact">
+  <div class="container">
+    <span class="label c">— На связи</span>
+    <h2 class="sec-title">Контакты</h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3>Давайте работать вместе!</h3>
+        <p>Если у вас есть интересные проекты или вопросы — пишите!</p>
+        <div class="clinks">
+          <a href="https://t.me/weowtag" target="_blank" class="clink">
+            <div class="clink-ico">✈</div>
+            <div><strong>Telegram</strong><span>@weowtag</span></div>
+            <span class="clink-arr">→</span>
+          </a>
+          <a href="#" class="clink">
+            <div class="clink-ico">VK</div>
+            <div><strong>ВКонтакте</strong><span>Написать в ВК</span></div>
+            <span class="clink-arr">→</span>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form reveal" id="contact-form">
+        <div class="form-row">
+          <div class="fgroup"><label>Ваше имя</label><input type="text" name="name" placeholder="Иван Иванов" required></div>
+          <div class="fgroup"><label>Email</label><input type="email" name="email" placeholder="ivan@mail.ru" required></div>
+        </div>
+        <div class="fgroup"><label>Сообщение</label><textarea name="message" rows="5" placeholder="Расскажите о вашем проекте..." required></textarea></div>
+        <button type="submit" class="btn btn-p btn-full">✈ Отправить сообщение</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo">NB<span>.</span></a>
+      <p>Студент · Программист · Разработчик</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Проекты</a>
+      <a href="#experience">Опыт</a>
+      <a href="#awards">Достижения</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="socials">
+      <a href="https://t.me/weowtag" target="_blank" title="Telegram">✈</a>
+      <a href="#" title="VK">VK</a>
+      <a href="#" title="GitHub">GH</a>
+    </div>
+  </div>
+  <div class="container footer-btm">
+    <span>© 2025 Николай Бибко. Все права защищены.</span>
+    <a href="#home" class="top-btn" title="Наверх">↑</a>
+  </div>
+</footer>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* Mobile nav */
+  var toggle = document.getElementById('nav-toggle');
+  var navList = document.querySelector('.nav-list');
+  if (toggle && navList) {
+    toggle.addEventListener('click', function() {
+      navList.classList.toggle('open');
+      var bars = toggle.querySelectorAll('span');
+      if (navList.classList.contains('open')) {
+        bars[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+        bars[1].style.opacity = '0';
+        bars[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+      } else {
+        bars.forEach(function(b){b.style.transform='';b.style.opacity='';});
+      }
+    });
+    navList.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        navList.classList.remove('open');
+        toggle.querySelectorAll('span').forEach(function(b){b.style.transform='';b.style.opacity='';});
+      });
+    });
+  }
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id === '#') return;
+      var t = document.querySelector(id);
+      if (t) { e.preventDefault(); window.scrollTo({top: t.offsetTop - 72, behavior:'smooth'}); }
+    });
+  });
+
+  /* Active nav link */
+  function setActive() {
+    var sections = document.querySelectorAll('section[id]');
+    var links = document.querySelectorAll('.nav-link');
+    var cur = '';
+    sections.forEach(function(s){ if(scrollY >= s.offsetTop - 130) cur = s.id; });
+    links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+cur); });
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+
+  /* Scroll reveal */
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); }
+      });
+    },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el,i){
+      el.style.transitionDelay = (i%4)*75+'ms';
+      ro.observe(el);
+    });
+
+    /* Skill bars */
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.fill').forEach(function(bar){
+            var w = bar.getAttribute('data-w');
+            if(w) setTimeout(function(){ bar.style.width = w; }, 200);
+          });
+          so.unobserve(e.target);
+        }
+      });
+    },{threshold:0.3});
+    document.querySelectorAll('.skill-cat').forEach(function(c){ so.observe(c); });
+  } else {
+    /* Fallback for no IntersectionObserver */
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('vis'); });
+    document.querySelectorAll('.fill').forEach(function(bar){
+      var w = bar.getAttribute('data-w'); if(w) bar.style.width = w;
+    });
+  }
+
+  /* Contact form */
+  var form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.textContent = '✓ Отправлено!';
+      btn.style.background = '#22c55e';
+      btn.style.borderColor = '#22c55e';
+      setTimeout(function(){
+        btn.textContent = '✈ Отправить сообщение';
+        btn.style.background = '';
+        btn.style.borderColor = '';
+        form.reset();
+      }, 3000);
+    });
+  }
+});
+
+</script>
+</body>
+</html>
